@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const items=await getCollection('interviews');
+---
+<Base title="Interviews">
+  <h1>Interviews</h1>
+  <p>{items.length} interview in the Phase 1 test set. The launch set is 20 sources, built around The Making of King of the Hill (2003), the DVD commentaries and Texas Monthly 2025, and the corpus grows in tranches of 8 to 10 after launch. There is no episode by episode interview show for this series, so each source is mined fully.</p>
+  <ul>{items.map((e)=>(<li><a href={`/interviews/${e.data.slug}/`}>{e.data.series} {e.data.seriesEpisode}: {e.data.title}</a> · {e.data.moments.length} moments · Episodes: {e.data.episodesDiscussed.join(', ')}</li>))}</ul>
+</Base>

@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const items=(await getCollection('people')).sort((a,b)=>a.data.name.localeCompare(b.data.name));
+---
+<Base title="People">
+  <h1>People</h1>
+  <p>The makers, separate from the characters they played. {items.length} people in the Phase 1 test set. The full site is estimated at 50 to 70.</p>
+  <ul>{items.map((e)=>(<li><a href={`/people/${e.data.slug}/`}>{e.data.name}</a> · {e.data.role}{e.data.charactersPlayed.length>0 && <> · Voices: {e.data.charactersPlayed.join(', ')}</>}</li>))}</ul>
+</Base>
